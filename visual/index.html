@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual e arquivos — Press Kit para DJs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Michroma&family=Playfair+Display:wght@600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1f; --mute:#6b6b70; --line:#e2e0da; --acc:#3b3bd6; --req:#c2410c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { max-width:820px; margin:0 auto; padding:40px 20px 8px; }
+  h1 { font-size:28px; margin:0 0 8px; }
+  header p { color:var(--mute); margin:4px 0; }
+  nav { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav .in { max-width:820px; margin:0 auto; padding:10px 20px; display:flex; gap:6px; overflow-x:auto; }
+  nav a { flex:none; font-size:13px; text-decoration:none; color:var(--ink); border:1px solid var(--line); background:var(--card); padding:4px 10px; border-radius:99px; }
+  nav a.ok { border-color:#16a34a; color:#16a34a; }
+  .bar { height:3px; background:var(--line); } .bar i { display:block; height:3px; width:0; background:var(--acc); transition:width .3s; }
+  main { max-width:820px; margin:0 auto; padding:12px 20px 80px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; margin:18px 0; scroll-margin-top:70px; }
+  section h2 { margin:0 0 4px; font-size:20px; }
+  section > p.d { margin:0 0 16px; color:var(--mute); font-size:14px; }
+  .f { margin:16px 0; }
+  .f > label, .f > .lb { display:block; font-weight:600; font-size:15px; }
+  .f .h { color:var(--mute); font-size:13px; margin:2px 0 6px; }
+  .req { color:var(--req); }
+  input[type=text], input[type=url], input[type=email], input[type=tel], textarea {
+    width:100%; font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  textarea { min-height:90px; resize:vertical; }
+  input:focus, textarea:focus { outline:2px solid var(--acc); outline-offset:-1px; }
+  .opts { display:flex; flex-wrap:wrap; gap:6px 14px; }
+  .opts label { font-weight:400; display:flex; gap:6px; align-items:center; }
+  button { font:inherit; cursor:pointer; border-radius:8px; padding:9px 16px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+  button.p { background:var(--acc); border-color:var(--acc); color:#fff; font-weight:600; }
+  .tip { background:#f0f0ff; border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; font-size:14px; margin:10px 0; }
+  .final { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  #out { min-height:260px; font:13px/1.45 ui-monospace,Consolas,monospace; }
+  .miss { color:var(--req); font-size:14px; }
+  .saved { position:fixed; right:16px; bottom:16px; background:var(--ink); color:#fff; font-size:13px; padding:6px 12px; border-radius:99px; opacity:0; transition:opacity .3s; }
+  .saved.on { opacity:.85; }
+  /* arquivos */
+  .arq { border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .arq code { background:#f0f0ff; padding:1px 6px; border-radius:4px; font-size:13px; }
+  .arq .nm2 { font-size:13px; margin:2px 0 8px; }
+  .arq .sem { font-size:13px; color:var(--mute); margin-top:6px; }
+  /* cartões clicáveis */
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:6px; }
+  .card { position:relative; display:flex; flex-direction:column; gap:6px; border:2px solid var(--line); border-radius:12px; padding:8px; cursor:pointer; font-weight:600; font-size:14px; background:#fff; }
+  .card input { position:absolute; opacity:0; pointer-events:none; }
+  .card:has(input:checked) { border-color:var(--acc); box-shadow:0 0 0 3px #3b3bd622; }
+  .card:has(input:checked)::after { content:"✓"; position:absolute; top:4px; right:4px; background:var(--acc); color:#fff; border-radius:99px; width:22px; height:22px; display:grid; place-items:center; font-size:13px; }
+  .card:has(input:focus-visible) { outline:2px solid var(--acc); }
+  .card small { font-weight:400; color:var(--mute); font-size:12px; line-height:1.35; }
+  .mock { position:relative; height:96px; border-radius:8px; padding:10px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; }
+  .mock b { position:relative; font-size:14px; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mock i { position:relative; display:block; height:3px; width:60%; opacity:.45; margin-top:5px; border-radius:2px; }
+  .sw { display:flex; height:56px; border-radius:8px; overflow:hidden; border:1px solid var(--line); }
+  .sw i { flex:1; display:grid; place-items:center; font-style:normal; color:var(--mute); }
+  .fpv { height:70px; display:grid; place-items:center; background:#111; color:#fff; border-radius:8px; font-size:16px; padding:0 8px; text-align:center; overflow:hidden; line-height:1.2; }
+  .cols { display:flex; gap:10px; }
+  input[type=color] { width:56px; height:40px; border:1px solid var(--line); border-radius:8px; padding:2px; background:#fff; cursor:pointer; }
+  /* animações de exemplo */
+  @keyframes fade { 0%,100% { opacity:.3 } 50% { opacity:1 } }
+  @keyframes rise { 0% { transform:translateY(16px); opacity:0 } 45%,100% { transform:none; opacity:1 } }
+  @keyframes blob { 0%,100% { border-radius:42% 58% 63% 37%/41% 44% 56% 59%; transform:rotate(0) } 50% { border-radius:63% 37% 38% 62%/59% 55% 45% 41%; transform:rotate(180deg) } }
+  .a1 b { animation:fade 3.2s ease-in-out infinite; }
+  .a2 b, .a2 i, .a3 b, .a3 i { animation:rise 2.4s ease-out infinite; }
+  .a2 i, .a3 i { animation-delay:.18s; }
+  .a3 .bl { position:absolute; width:62px; height:62px; right:10px; top:8px; background:#a78bfa; opacity:.75; animation:blob 4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .a1 b, .a2 b, .a2 i, .a3 b, .a3 i, .a3 .bl { animation:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Visual e arquivos do seu Press Kit</h1>
+  <p>Segunda parte do briefing: suas fotos, seus logos e o seu gosto visual. Leva uns 10 minutos, quase tudo é clicar.</p>
+  <p><b>Suas respostas ficam salvas neste navegador</b>: pode parar e voltar depois. Campos com <span class="req">*</span> são obrigatórios. No fim, clique em <b>Enviar para a produção</b>.</p>
+</header>
+<nav><div class="in" id="nav"></div><div class="bar"><i id="prog"></i></div></nav>
+<main id="form"></main>
+<div class="saved" id="saved">Salvo ✓</div>
+
+<script>
+// ====== CONFIGURAÇÃO (mesma do primeiro briefing) ======
+const WHATSAPP_PRODUCAO = "33686540181";
+const EMAIL_PRODUCAO = "quinta.briel@gmail.com";
+const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbzezFZytFplqo7abyAb81exa1vEi14RGw-3VsMs0LfMT591jW-vnm-64f_dkc3VQ85T9A/exec";
+// =======================================================
+
+// Prévias desenhadas por código (sem imagens)
+const mock = (bg, fg, font, extra = "", cls = "") =>
+  `<div class="mock ${cls}" style="background:${bg};color:${fg};font-family:${font}">${extra}<b class="nm">SEU NOME</b><i style="background:${fg}"></i><i style="background:${fg};width:38%"></i></div>`;
+const sw = (cores) => `<div class="sw">${cores.map(c => `<i style="background:${c}"></i>`).join("")}</div>`;
+const fpv = (font) => `<div class="fpv" style="font-family:${font}"><span class="nm">SEU NOME</span></div>`;
+
+// Tipos: t=texto, ta=texto longo, u=link, c=marcar, r=escolher 1, arq=arquivo da pasta, cd=cartões, col=cores
+const SECTIONS = [
+ { id:"voce", t:"1. Quem é você", d:"Para juntarmos estas respostas às do primeiro briefing.", f:[
+  {k:"nome", l:"Nome artístico", t:"t", req:1},
+  {k:"contato", l:"Seu WhatsApp ou e-mail", t:"t", req:1}
+ ]},
+ { id:"fotos", t:"2. Fotos", d:"7 fotos no total. Para cada uma, diga se colocou na pasta ou se não tem.",
+   tip:"Crie <b>uma pasta</b> no Google Drive (ou Dropbox / WeTransfer), coloque os arquivos <b>com os nomes indicados</b> e cole o link na seção 4.<br>Mande o <b>arquivo original</b> (do fotógrafo ou da câmera do celular), nunca print nem foto baixada do Instagram ou do WhatsApp: elas perdem qualidade. Fotos coloridas servem, de qualquer luz.", f:[
+  {k:"arq_capa", l:"Foto de capa", t:"arq", req:1, nome:"01_capa.jpg",
+   h:"Fica no fundo da tela inteira, logo no topo. Você no centro, com espaço em volta, sem texto nem marca d'água. Ideal: 2400 px ou mais no lado maior.",
+   sem:"usamos a melhor foto de palco."},
+  {k:"arq_vertical", l:"Foto em pé (retrato)", t:"arq", req:1, nome:"02_vertical.jpg",
+   h:"Vai ao lado da biografia. Foto em pé, de preferência 1200×1600 px ou mais.",
+   sem:"recortamos uma das outras fotos."},
+  {k:"arq_palco_larga", l:"Foto de palco larga", t:"arq", req:1, nome:"03_palco_larga.jpg",
+   h:"Você tocando + público, foto deitada (paisagem), 2000 px ou mais. É a maior foto da parte \"ao vivo\".",
+   sem:"a parte \"ao vivo\" fica com menos fotos."},
+  {k:"arq_palco", l:"Mais 2 fotos de palco", t:"arq", req:1, nome:"04_palco.jpg e 05_palco.jpg",
+   h:"Fotos deitadas de você tocando, 2000 px ou mais.",
+   sem:"a parte \"ao vivo\" fica com menos fotos."},
+  {k:"arq_faixas", l:"2 fotos para faixas", t:"arq", req:1, nome:"06_faixa.jpg e 07_faixa.jpg",
+   h:"Atravessam a tela de ponta a ponta, bem baixinhas: o importante precisa estar no meio da foto (cortamos em cima e embaixo). Deitadas, 2400 px ou mais. Pode ser público, pista, equipamento.",
+   sem:"usamos partes das outras fotos."},
+  {k:"fotos_ruins", l:"Se as suas fotos não estão boas", t:"c", o:["Quero indicação de fotógrafo / sessão de fotos"]}
+ ]},
+ { id:"logos", t:"3. Logos", d:"Logo bom = fundo transparente (PNG) ou vetor (AI, SVG, EPS, PDF).",
+   tip:"Só tem logo em JPG, com fundo? Mande mesmo assim: vemos se dá para limpar.", f:[
+  {k:"arq_logo", l:"Logo do artista", t:"arq", req:1, nome:"logo.png (ou .svg / .ai / .pdf)",
+   h:"PNG transparente com 1500 px de largura ou mais, ou vetor. De preferência em uma cor só (branca ou preta).",
+   sem:"escrevemos o seu nome com a letra que você escolher na seção 7."},
+  {k:"arq_logo_selo", l:"Logo do selo / label", t:"arq", req:1, nome:"logo_selo.png",
+   h:"Só se você tem selo ou projeto próprio. Mesmas regras do logo.",
+   sem:"o nome do selo aparece em texto (ou a seção some, se não houver selo)."}
+ ]},
+ { id:"pasta", t:"4. Pasta", d:"Uma pasta só, com tudo dentro, aberta para quem tiver o link.", f:[
+  {k:"pasta", l:"Link da pasta", t:"u", req:1, h:"No Google Drive: botão direito na pasta → Compartilhar → \"Qualquer pessoa com o link\" → Copiar link."},
+  {k:"autorizacao", l:"Você tem autorização para usar todas as fotos e logos enviados?", t:"r", req:1, o:["Sim","Não sei de algumas (explique em Observações)"]}
+ ]},
+ { id:"clima", t:"5. Clima", d:"Clique em até 2 que tenham a sua cara.", f:[
+  {k:"clima", l:"Clima da página", t:"cd", req:1, max:2, o:[
+   {v:"Escuro e misterioso", p:mock("radial-gradient(circle at 75% 25%,#2e2e2e,#050505 70%)","#e8e8e8","Michroma")},
+   {v:"Claro e limpo", p:mock("#f6f3ec","#111","'Archivo Black'")},
+   {v:"Psicodélico / colorido", p:mock("conic-gradient(from 90deg at 70% 40%,#ff4fd8,#ffd23f,#3df2c9,#6b5bff,#ff4fd8)","#111","'Archivo Black'")},
+   {v:"Underground / cru", p:mock("repeating-linear-gradient(0deg,#262626 0 2px,#303030 2px 4px)","#d9d9d9","'Space Mono'")},
+   {v:"Elegante / minimalista", p:mock("#efece6","#2b2b2b","'Playfair Display'")},
+   {v:"Futurista", p:mock("linear-gradient(rgba(34,211,238,.2) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(34,211,238,.2) 1px,transparent 1px) 0 0/14px 14px,#0b1026","#22d3ee","Michroma")}
+  ]}
+ ]},
+ { id:"cores", t:"6. Cores", d:"Escolha uma paleta. Se a sua marca já tem cores, escolha \"Minhas cores\".", f:[
+  {k:"paleta", l:"Paleta", t:"cd", req:1, o:[
+   {v:"Preto e creme", p:sw(["#0a0a0a","#f6f3ec","#ffffff"]), d:"como a página de referência"},
+   {v:"Preto + verde neon", p:sw(["#0a0a0a","#39ff14","#f2f2f2"])},
+   {v:"Preto + vermelho", p:sw(["#0b0b0b","#e11d2e","#f5f5f5"])},
+   {v:"Terrosos", p:sw(["#2b1d14","#c2703d","#efe2cf"])},
+   {v:"Azul noite + ciano", p:sw(["#0b1026","#22d3ee","#e6f0ff"])},
+   {v:"Psicodélica", p:sw(["#5b21b6","#f472b6","#facc15"])},
+   {v:"Minhas cores", p:`<div class="sw"><i style="background:repeating-linear-gradient(45deg,#e5e5e5 0 6px,#fff 6px 12px)">escolha abaixo</i></div>`},
+   {v:"Escolham por mim", p:`<div class="sw"><i style="font-size:24px">?</i></div>`}
+  ]},
+  {k:"minhas_cores", l:"Minhas cores (só se escolheu \"Minhas cores\")", t:"col", ks:["cor1","cor2","cor3"], h:"Clique em cada quadrado para escolher: fundo, destaque e texto."}
+ ]},
+ { id:"letra", t:"7. Letra", d:"O seu nome aparece em cada estilo de letra.", f:[
+  {k:"fonte", l:"Estilo de letra", t:"cd", req:1, o:[
+   {v:"Tecnológica", p:fpv("Michroma"), d:"larga, eletrônica (como a referência)"},
+   {v:"Forte", p:fpv("'Archivo Black'"), d:"grossa, de impacto"},
+   {v:"Elegante", p:fpv("'Playfair Display'"), d:"com serifa, sofisticada"},
+   {v:"Crua", p:fpv("'Space Mono'"), d:"de máquina de escrever, underground"},
+   {v:"Escolham por mim", p:`<div class="fpv" style="font-size:26px">?</div>`}
+  ]}
+ ]},
+ { id:"movimento", t:"8. Movimento e fotos", d:"Quanto a página se mexe e como as fotos aparecem.", f:[
+  {k:"animacao", l:"Nível de animação", t:"cd", req:1, o:[
+   {v:"Discreta", p:mock("#111","#eee","system-ui","","a1"), d:"textos aparecem suaves ao rolar"},
+   {v:"Média", p:mock("#111","#eee","system-ui","","a2"), d:"como a referência: textos sobem, números contam, zoom nas fotos"},
+   {v:"Bastante", p:mock("#111","#eee","system-ui",`<span class="bl"></span>`,"a3"), d:"tudo da média + desenhos animados próprios"}
+  ]},
+  {k:"fotos_cor", l:"Fotos na página", t:"cd", req:1, o:[
+   {v:"Preto e branco", p:`<div class="mock" style="background:linear-gradient(135deg,#e85d75,#f59e0b 45%,#3b82f6);filter:grayscale(1) contrast(1.12)"></div>`, d:"deixa fotos diferentes com cara de uma só (como a referência)"},
+   {v:"Coloridas", p:`<div class="mock" style="background:linear-gradient(135deg,#e85d75,#f59e0b 45%,#3b82f6)"></div>`, d:"como foram tiradas"},
+   {v:"Escolham por mim", p:`<div class="fpv" style="font-size:26px;height:96px">?</div>`}
+  ]}
+ ]},
+ { id:"referencias", t:"9. Referências (opcional)", d:"Se quiser, mostre o que você acha bonito e o que não quer.", f:[
+  {k:"referencias", l:"Links de páginas, capas ou artistas que você acha bonitos", t:"ta", h:"Diga o que gosta em cada um."},
+  {k:"nao_quero", l:"O que você NÃO quer ver na página", t:"ta"}
+ ]},
+ { id:"aprovacao", t:"10. Aprovação", d:"Como funciona daqui para frente.", f:[
+  {k:"aprovador", l:"Quem aprova a página?", t:"t", req:1, h:"Nome e contato. Só essa pessoa aprova; opiniões de outras pessoas passam por ela."},
+  {k:"acordo", l:"Combinado", t:"c", req:1, o:["Entendi: primeiro recebo uma prévia do topo da página (capa, logo, cores e letra) para aprovar. Depois recebo a página inteira, com 2 rodadas de ajuste incluídas. Ajustes além disso são cobrados à parte."]},
+  {k:"obs", l:"Observações", t:"ta"}
+ ]}
+];
+
+const KEY = "briefing_presskit_visual_v1";
+const store = { get(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { return {}; } },
+  set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e) {} },
+  del(){ try { localStorage.removeItem(KEY); } catch(e) {} } };
+let data = store.get();
+const form = document.getElementById("form"), nav = document.getElementById("nav");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inputType = {t:"text",u:"url"};
+const ARQ = ["Coloquei na pasta","Não tenho"];
+
+function fieldHTML(f) {
+  const id = "f_" + f.k, star = f.req ? ' <span class="req">*</span>' : "";
+  const help = f.h ? `<div class="h">${esc(f.h)}</div>` : "";
+  const radios = (opts, typ) => `<div class="opts">` + opts.map(o => `<label><input type="${typ}" name="${f.k}" value="${esc(o)}" data-k="${f.k}"> ${esc(o)}</label>`).join("") + `</div>`;
+  if (f.t === "arq") return `<div class="f arq"><div class="lb">${esc(f.l)}${star}</div>${help}
+    <div class="nm2">Nome do arquivo: <code>${esc(f.nome)}</code></div>${radios(ARQ, "radio")}
+    <div class="sem">Se não tiver: ${esc(f.sem)}</div></div>`;
+  let inner = "";
+  if (inputType[f.t]) inner = `<input id="${id}" type="${inputType[f.t]}" data-k="${f.k}">`;
+  else if (f.t === "ta") inner = `<textarea id="${id}" data-k="${f.k}"></textarea>`;
+  else if (f.t === "r") inner = radios(f.o, "radio");
+  else if (f.t === "c") inner = radios(f.o, "checkbox");
+  else if (f.t === "col") inner = `<div class="cols">` + f.ks.map((k, i) => `<input type="color" data-k="${k}" aria-label="Cor ${i + 1}">`).join("") + `</div>`;
+  else if (f.t === "cd") {
+    const typ = f.max ? "checkbox" : "radio", mx = f.max ? ` data-max="${f.max}"` : "";
+    inner = `<div class="cards">` + f.o.map(o => `<label class="card"><input type="${typ}" name="${f.k}" value="${esc(o.v)}" data-k="${f.k}"${mx}>${o.p}<span>${esc(o.v)}</span>${o.d ? `<small>${esc(o.d)}</small>` : ""}</label>`).join("") + `</div>`;
+  }
+  const lab = ["r","c","cd","col"].includes(f.t) ? `<div class="lb">${esc(f.l)}${star}</div>` : `<label for="${id}">${esc(f.l)}${star}</label>`;
+  return `<div class="f">${lab}${help}${inner}</div>`;
+}
+
+form.innerHTML = SECTIONS.map(s =>
+  `<section id="${s.id}"><h2>${esc(s.t)}</h2><p class="d">${esc(s.d)}</p>${s.tip ? `<div class="tip">${s.tip}</div>` : ""}${s.f.map(fieldHTML).join("")}</section>`
+).join("") + `
+<section id="fim"><h2>Pronto!</h2>
+  <p class="d">Clique em <b>Enviar para a produção</b>. Se faltar algum campo obrigatório, mostramos qual.</p>
+  <div class="final"><button class="p" id="enviar">Enviar para a produção</button><button id="gerar">Outras formas de enviar</button></div>
+  <div id="faltando" class="miss"></div>
+  <div id="recebido" class="tip" hidden></div>
+  <div id="envio" hidden>
+    <div class="tip">Envie o resumo pelo botão abaixo. Se preferir, copie e cole no WhatsApp ou e-mail. O arquivo <b>.json</b> é para a nossa produção (pode anexar junto).</div>
+    <textarea id="out" readonly></textarea>
+    <div class="final">
+      <button id="copiar">Copiar texto</button>
+      <button id="wa">Enviar por WhatsApp</button>
+      <button id="mail">Enviar por e-mail</button>
+      <button id="baixar_txt">Baixar .txt</button>
+      <button id="baixar_json">Baixar .json</button>
+    </div>
+  </div>
+  <p class="d" style="margin-top:24px"><button id="limpar">Apagar minhas respostas e começar de novo</button></p>
+</section>`;
+
+nav.innerHTML = SECTIONS.map(s => `<a href="#${s.id}" data-s="${s.id}">${esc(s.t.replace(/ \(.*\)/, ""))}</a>`).join("") + `<a href="#fim">Enviar</a>`;
+
+function nomes() {
+  const n = (data.nome || "").trim() || "SEU NOME";
+  form.querySelectorAll(".nm").forEach(e => e.textContent = n);
+}
+function restore() {
+  form.querySelectorAll("[data-k]").forEach(el => {
+    const v = data[el.dataset.k];
+    if (el.type === "radio") el.checked = v === el.value;
+    else if (el.type === "checkbox") el.checked = Array.isArray(v) && v.includes(el.value);
+    else if (el.type === "color") el.value = v || "#000000";
+    else el.value = v ?? "";
+  });
+  nomes();
+}
+let t;
+function toast(msg) {
+  const s = document.getElementById("saved"); s.textContent = msg; s.classList.add("on");
+  clearTimeout(t); t = setTimeout(() => s.classList.remove("on"), msg === "Salvo ✓" ? 900 : 2200);
+}
+form.addEventListener("input", e => {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  if (el.type === "checkbox") {
+    const on = form.querySelectorAll(`input[name="${k}"]:checked`);
+    if (el.dataset.max && el.checked && on.length > +el.dataset.max) { el.checked = false; toast(`Escolha no máximo ${el.dataset.max}`); return; }
+    data[k] = [...form.querySelectorAll(`input[name="${k}"]:checked`)].map(x => x.value);
+  } else data[k] = el.value;
+  if (el.type === "color") {   // mexeu numa cor = escolheu "Minhas cores"
+    data.paleta = "Minhas cores";
+    form.querySelectorAll('input[name="paleta"]').forEach(x => x.checked = x.value === "Minhas cores");
+  }
+  if (k === "nome") nomes();
+  store.set(data); toast("Salvo ✓"); progress();
+});
+
+const filled = (f) => {
+  const v = data[f.k];
+  if (Array.isArray(v)) return v.length > 0;
+  return v !== undefined && String(v).trim() !== "";
+};
+function progress() {
+  const req = SECTIONS.flatMap(s => s.f.filter(f => f.req));
+  document.getElementById("prog").style.width = (100 * req.filter(filled).length / req.length) + "%";
+  SECTIONS.forEach(s => nav.querySelector(`[data-s="${s.id}"]`).classList.toggle("ok", s.f.filter(f => f.req).every(filled)));
+}
+
+// Rótulo e resposta em texto de cada pergunta (para o resumo e a planilha)
+function par(f) {
+  if (f.t === "col") return [f.l, data.paleta === "Minhas cores" ? f.ks.map(k => data[k] || "—").join(", ") : ""];
+  const v = data[f.k], lab = f.t === "arq" ? `${f.l} (${f.nome})` : f.l;
+  return [lab, Array.isArray(v) ? v.join(", ") : (v || "")];
+}
+function resumo() {
+  const lines = [`BRIEFING VISUAL PRESS KIT — ${data.nome || ""}`, `Gerado em ${new Date().toLocaleString("pt-BR")}`, ""];
+  SECTIONS.forEach(s => {
+    lines.push("== " + s.t.toUpperCase() + " ==");
+    s.f.forEach(f => { const [l, v] = par(f); lines.push(`${l}: ${v || "—"}`); });
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+const campos = () => SECTIONS.flatMap(s => s.f.map(par));
+function baixar(nome, conteudo, tipo) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([conteudo], {type: tipo}));
+  a.download = nome; a.click(); URL.revokeObjectURL(a.href);
+}
+const slug = () => (data.nome || "artista").toLowerCase().normalize("NFD").replace(/[^\w]+/g, "_");
+
+function faltando() {
+  const falt = SECTIONS.flatMap(s => s.f.filter(f => f.req && !filled(f)).map(f => `${s.t} → ${f.l}`));
+  document.getElementById("faltando").innerHTML = falt.length ? "<p><b>Faltam campos obrigatórios:</b></p><ul>" + falt.map(x => `<li>${esc(x)}</li>`).join("") + "</ul><p>Você pode enviar mesmo assim, mas a produção pode atrasar.</p>" : "";
+  return falt;
+}
+function mostrarExtras() {
+  document.getElementById("out").value = resumo();
+  document.getElementById("envio").hidden = false;
+}
+document.getElementById("gerar").onclick = () => { faltando(); mostrarExtras(); };
+
+document.getElementById("enviar").onclick = async () => {
+  const btn = document.getElementById("enviar"), ok = document.getElementById("recebido");
+  const falt = faltando();
+  if (falt.length && !confirm(`Faltam ${falt.length} campo(s) obrigatório(s). Enviar mesmo assim?`)) return;
+  btn.disabled = true; btn.textContent = "Enviando…"; ok.hidden = true;
+  try {
+    await fetch(URL_PLANILHA, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ artista: (data.nome || "") + " (visual)", resumo: resumo(), campos: campos(), dados: data }) });
+    ok.hidden = false;
+    ok.innerHTML = "<b>Recebido!</b> Suas fotos e escolhas chegaram para a produção. O próximo passo é a prévia do topo da página para você aprovar. Se mudar alguma resposta, é só enviar de novo.";
+    btn.textContent = "Enviado ✓";
+  } catch (e) {
+    ok.hidden = false;
+    ok.textContent = "Não conseguimos enviar (sem internet?). Tente de novo ou use uma das opções abaixo.";
+    btn.textContent = "Enviar para a produção";
+    mostrarExtras();
+  }
+  btn.disabled = false;
+};
+document.getElementById("copiar").onclick = async () => { await navigator.clipboard.writeText(resumo()); alert("Texto copiado!"); };
+document.getElementById("wa").onclick = () => window.open(`https://wa.me/${WHATSAPP_PRODUCAO}?text=${encodeURIComponent(resumo())}`, "_blank");
+document.getElementById("mail").onclick = () => {
+  location.href = `mailto:${EMAIL_PRODUCAO}?subject=${encodeURIComponent("Visual Press Kit — " + (data.nome || ""))}&body=${encodeURIComponent(resumo())}`;
+};
+document.getElementById("baixar_txt").onclick = () => baixar(`visual_${slug()}.txt`, resumo(), "text/plain;charset=utf-8");
+document.getElementById("baixar_json").onclick = () => baixar(`visual_${slug()}.json`, JSON.stringify(data, null, 2), "application/json");
+document.getElementById("limpar").onclick = () => {
+  if (confirm("Apagar todas as respostas deste navegador?")) { data = {}; store.del(); restore(); progress(); document.getElementById("envio").hidden = true; }
+};
+
+restore(); progress();
+</script>
+</body>
+</html>
