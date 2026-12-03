@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing — Press Kit para DJs</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1f; --mute:#6b6b70; --line:#e2e0da; --acc:#3b3bd6; --req:#c2410c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { max-width:820px; margin:0 auto; padding:40px 20px 8px; }
+  h1 { font-size:28px; margin:0 0 8px; }
+  header p { color:var(--mute); margin:4px 0; }
+  nav { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav .in { max-width:820px; margin:0 auto; padding:10px 20px; display:flex; gap:6px; overflow-x:auto; }
+  nav a { flex:none; font-size:13px; text-decoration:none; color:var(--ink); border:1px solid var(--line); background:var(--card); padding:4px 10px; border-radius:99px; }
+  nav a.ok { border-color:#16a34a; color:#16a34a; }
+  .bar { height:3px; background:var(--line); } .bar i { display:block; height:3px; width:0; background:var(--acc); transition:width .3s; }
+  main { max-width:820px; margin:0 auto; padding:12px 20px 80px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; margin:18px 0; scroll-margin-top:70px; }
+  section h2 { margin:0 0 4px; font-size:20px; }
+  section > p.d { margin:0 0 16px; color:var(--mute); font-size:14px; }
+  .f { margin:16px 0; }
+  .f > label, .f > .lb { display:block; font-weight:600; font-size:15px; }
+  .f .h { color:var(--mute); font-size:13px; margin:2px 0 6px; }
+  .req { color:var(--req); }
+  input[type=text], input[type=url], input[type=email], input[type=number], input[type=tel], input[type=date], textarea, select {
+    width:100%; font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  textarea { min-height:90px; resize:vertical; }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--acc); outline-offset:-1px; }
+  .opts { display:flex; flex-wrap:wrap; gap:6px 14px; }
+  .opts label { font-weight:400; display:flex; gap:6px; align-items:center; }
+  .rep { border:1px dashed var(--line); border-radius:10px; padding:12px; margin:8px 0; }
+  .rep .row { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); margin-bottom:8px; }
+  .rep .row:last-child { margin-bottom:0; }
+  .rep small { color:var(--mute); }
+  button { font:inherit; cursor:pointer; border-radius:8px; padding:9px 16px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+  button.p { background:var(--acc); border-color:var(--acc); color:#fff; font-weight:600; }
+  .tip { background:#f0f0ff; border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; font-size:14px; margin:10px 0; }
+  .final { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  #out { min-height:260px; font:13px/1.45 ui-monospace,Consolas,monospace; }
+  .miss { color:var(--req); font-size:14px; }
+  .saved { position:fixed; right:16px; bottom:16px; background:var(--ink); color:#fff; font-size:13px; padding:6px 12px; border-radius:99px; opacity:0; transition:opacity .3s; }
+  .saved.on { opacity:.85; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Briefing do seu Press Kit</h1>
+  <p>Este formulário reúne tudo o que precisamos para montar a sua página de press kit sem idas e vindas. Leva uns 20–30 minutos.</p>
+  <p><b>Suas respostas ficam salvas neste navegador</b>: pode parar e voltar depois. Campos com <span class="req">*</span> são obrigatórios. No fim, clique em <b>Enviar para a produção</b>.</p>
+</header>
+<nav><div class="in" id="nav"></div><div class="bar"><i id="prog"></i></div></nav>
+<main id="form"></main>
+<div class="saved" id="saved">Salvo ✓</div>
+
+<script>
+// ====== CONFIGURAÇÃO (preencher com o contato da produção) ======
+const WHATSAPP_PRODUCAO = "33686540181";   // só números com DDI, ex.: 5511999999999
+const EMAIL_PRODUCAO = "quinta.briel@gmail.com";      // ex.: contato@seudominio.com
+const URL_PLANILHA = "";        // link do App da Web do Apps Script (termina em /exec)
+// =================================================================
+
+// Tipos: t=text, ta=textarea, u=url, e=email, tel, n=number, d=date, s=select, c=checkboxes, r=radio, rep=lista repetível
+const SECTIONS = [
+ { id:"projeto", t:"1. Sobre o projeto", d:"Quem está preenchendo e como a página deve ser entregue.", f:[
+  {k:"nome_artistico", l:"Nome artístico (exatamente como deve aparecer)", t:"t", req:1, h:"Atenção a maiúsculas, números e símbolos. Ex.: L3AF, não Leaf."},
+  {k:"nome_contato", l:"Seu nome (de quem está preenchendo)", t:"t", req:1},
+  {k:"papel", l:"Você é…", t:"r", o:["O próprio artista","Empresário / agência","Equipe / assessoria"], req:1},
+  {k:"whatsapp", l:"WhatsApp para dúvidas", t:"tel", req:1},
+  {k:"email", l:"E-mail", t:"e", req:1},
+  {k:"pronome", l:"Como a bio deve se referir ao artista", t:"r", o:["Ele","Ela","Elu / neutro","É um duo / grupo (eles/elas)"], req:1, h:"A bio é escrita em 3ª pessoa."},
+  {k:"idiomas", l:"Idiomas da página", t:"c", o:["Português","Inglês","Espanhol","Outro"], req:1, h:"A referência tem PT e EN com botão de troca."},
+  {k:"traducao", l:"Quem cuida da tradução?", t:"r", o:["Vocês (produção) traduzem","Eu envio os textos já traduzidos"]},
+  {k:"prazo", l:"Para quando precisa da página?", t:"d", h:"Tem algum evento ou envio para festival com data?"},
+  {k:"uso", l:"Para que vai usar o press kit principalmente?", t:"c", o:["Mandar para contratantes / clubes","Festivais","Gravadoras","Imprensa","Agência de booking","Bio do Instagram"]},
+  {k:"dominio", l:"Endereço da página", t:"r", o:["Link gratuito está ótimo","Tenho domínio próprio","Quero comprar um domínio"], h:"Se tem domínio, escreva qual em Observações (seção 13)."}
+ ]},
+ { id:"identidade", t:"2. Identidade (topo da página)", d:"É a primeira tela: nome, cidade, gêneros e uma frase que define o som.", f:[
+  {k:"cidade", l:"Cidade e país que aparecem na página", t:"t", req:1, h:"Ex.: São Paulo · Brasil"},
+  {k:"generos", l:"Gêneros (até 4, na ordem de importância)", t:"t", req:1, h:"Ex.: Psy · Glitch Hop · IDM"},
+  {k:"tagline", l:"Frase curta que define seu som (3 a 6 palavras)", t:"t", req:1, h:"Ex.: Melódico, Orgânico & Futurista"},
+  {k:"foto_capa", l:"Qual foto vai no topo?", t:"t", req:1, h:"Nome do arquivo que você vai mandar na pasta (seção 12). Ideal: horizontal, alta resolução, com espaço livre para o nome."},
+  {k:"logo_tipo", l:"Você tem logo?", t:"r", o:["Sim, em PNG transparente","Sim, em vetor (AI/SVG/PDF)","Sim, mas só em imagem com fundo","Não tenho — usar o nome escrito"], req:1}
+ ]},
+ { id:"ouca", t:"3. Ouça enquanto lê", d:"Player logo abaixo do topo, com um set em destaque (o Spotify entra pelo link da seção 5).", f:[
+  {k:"set_link", l:"Link do set ou mix em destaque", t:"u", req:1, h:"SoundCloud, Mixcloud ou YouTube. Escolha o que melhor representa você HOJE."},
+  {k:"set_titulo", l:"Nome do set", t:"t", req:1},
+  {k:"set_desc", l:"Descrição do set em 1 frase", t:"t", h:"Ex.: Uma hora de material inédito — psy, house e tech."}
+ ]},
+ { id:"bio", t:"4. Biografia", d:"Pode mandar uma bio pronta ou só responder aos tópicos; a gente escreve a partir deles.", f:[
+  {k:"bio_pronta", l:"Já tem uma bio que gosta?", t:"r", o:["Sim, vou colar abaixo","Não, escrevam a partir dos tópicos"], req:1},
+  {k:"bio_texto", l:"Cole aqui sua bio (se tiver)", t:"ta"},
+  {k:"bio_inicio", l:"Como e quando você começou?", t:"ta"},
+  {k:"bio_estilo", l:"Como descreveria o seu som para quem nunca ouviu?", t:"ta", req:1},
+  {k:"bio_diferencial", l:"O que te diferencia de outros DJs/produtores do seu gênero?", t:"ta", req:1},
+  {k:"bio_conquistas", l:"Maiores conquistas", t:"ta", h:"Festivais, prêmios, charts, turnês, tracks em playlists editoriais, apoios de DJs grandes…"},
+  {k:"bio_atual", l:"O que você está fazendo agora?", t:"ta", h:"Lançamento novo, selo, residência, turnê, projeto paralelo."},
+  {k:"bio_evitar", l:"Algo que NÃO pode aparecer na bio?", t:"t"}
+ ]},
+ { id:"alcance", t:"5. Suas plataformas (links)", d:"Só cole os links: nós pesquisamos os números (seguidores, ouvintes, faixas mais tocadas) e montamos a parte de alcance.", f:[
+  {k:"spotify", l:"Spotify (perfil de artista)", t:"u"},
+  {k:"ig", l:"Instagram", t:"u", req:1},
+  {k:"sc", l:"SoundCloud", t:"u"},
+  {k:"yt", l:"YouTube", t:"u"},
+  {k:"tt", l:"TikTok", t:"u"},
+  {k:"apple", l:"Apple Music / Deezer", t:"u"},
+  {k:"bp", l:"Beatport / Bandcamp", t:"u"},
+  {k:"ra", l:"Resident Advisor", t:"u"},
+  {k:"site", l:"Site / Linktree", t:"u"},
+  {k:"outras", l:"Outras plataformas", t:"ta", h:"Um link por linha. Inclua o selo, se tiver perfil próprio."},
+  {k:"n_esconder", l:"Alguma plataforma que prefere NÃO mostrar na página?", t:"t"}
+ ]},
+ { id:"catalogo", t:"6. Catálogo", d:"Discografia selecionada, parcerias e gravadoras.", f:[
+  {k:"disco", l:"Lançamentos em destaque (até 10, do mais novo ao mais antigo)", t:"rep", n:10, req:1, cols:[["ano","Ano"],["titulo","Título"],["tipo","Single / EP / Álbum / Remix"],["gravadora","Gravadora"],["link","Link"]]},
+  {k:"collabs", l:"Artistas com quem já colaborou", t:"ta", h:"Um por linha ou separados por vírgula. Grafia exata."},
+  {k:"labels", l:"Gravadoras por onde já lançou", t:"ta", h:"Separadas por vírgula."}
+ ]},
+ { id:"selo", t:"7. Selo / projeto próprio (opcional)", d:"Se você tem um selo, coletivo, festa ou podcast, ele ganha um bloco próprio.", f:[
+  {k:"selo_tem", l:"Tem selo, coletivo, festa ou podcast próprio?", t:"r", o:["Sim","Não"], req:1},
+  {k:"selo_nome", l:"Nome", t:"t"},
+  {k:"selo_desc", l:"Descrição em 2–3 frases", t:"ta"},
+  {k:"selo_papel", l:"Seu papel nele", t:"t", h:"Fundador, curador, residente…"},
+  {k:"selo_link", l:"@ ou link", t:"t"}
+ ]},
+ { id:"palco", t:"8. Ao vivo", d:"Fotos de palco e histórico de apresentações.", f:[
+  {k:"fotos_palco", l:"Quantas fotos ao vivo você vai mandar?", t:"r", o:["3","4–6","Mais de 6","Não tenho fotos boas ao vivo"], req:1, h:"Ideal: palco com público, boa luz, sem marca d'água de outro evento."},
+  {k:"creditos_foto", l:"Créditos dos fotógrafos", t:"ta", h:"Arquivo → @fotógrafo. Obrigatório dar crédito."},
+  {k:"video_palco", l:"Vídeo de apresentação ao vivo (link)", t:"u", h:"Opcional, mas ajuda muito a fechar data."},
+  {k:"gigs", l:"Clubes, festas e festivais onde já tocou (os principais)", t:"ta", h:"Nome — cidade — ano. Um por linha."},
+  {k:"set_duracao", l:"Duração de set que você costuma fazer", t:"c", o:["1h","1h30","2h","3h ou mais","Extended / all night"]}
+ ]},
+ { id:"rider", t:"9. Rider técnico", d:"O que o contratante precisa ter e o que você leva. Quanto mais claro, menos problema no dia.", f:[
+  {k:"formato", l:"Formato da apresentação", t:"c", o:["CDJs + mixer (pendrive)","Vinil","Controladora","Notebook + placa de som (Ableton/Traktor)","Live set","Híbrido"], req:1},
+  {k:"mixer", l:"Mixer exigido", t:"t", req:1, h:"Modelo e mínimo de canais. Ex.: Pioneer DJM-900NXS2 ou equivalente, 3+ canais."},
+  {k:"players", l:"Players exigidos", t:"t", h:"Ex.: 2× Pioneer CDJ-3000 em link. Deixe vazio se não usa."},
+  {k:"espaco", l:"Espaço na cabine", t:"t", h:"Ex.: mesa livre de 60 × 40 cm para notebook."},
+  {k:"energia", l:"Energia", t:"t", h:"Ex.: 1 tomada livre, bivolt."},
+  {k:"monitor", l:"Retorno / monitoração", t:"t", h:"Ex.: 2 monitores de qualidade + sub, controlados no mixer."},
+  {k:"luz", l:"Iluminação / visual", t:"t"},
+  {k:"artista_leva", l:"O que VOCÊ leva", t:"ta", req:1, h:"Ex.: notebook com Ableton, placa de som, cabos, fones."},
+  {k:"rider_extra", l:"Outras exigências técnicas", t:"ta"}
+ ]},
+ { id:"hosp", t:"10. Hospitalidade", d:"Condições para shows (principalmente fora da sua cidade).", f:[
+  {k:"antecedencia", l:"Com quantos dias de antecedência o contratante confirma os detalhes?", t:"n", h:"A referência usa 15 dias."},
+  {k:"confirmar", l:"O que o contratante deve confirmar antes", t:"c", o:["Contato do artist care (nome e telefone)","Reserva de hotel","Rider técnico","Time table e horário do set","Transporte: motorista, telefone e horários","Passagens aéreas"]},
+  {k:"soundcheck", l:"Passagem de som", t:"r", o:["Obrigatória","Line check já basta","Não precisa"]},
+  {k:"alimentacao", l:"Alimentação", t:"ta", h:"Refeições, vouchers, lanches na cabine…"},
+  {k:"restricao", l:"Restrição alimentar ou alergia", t:"t"},
+  {k:"bebidas", l:"Bebidas no palco", t:"t", h:"Ex.: 3 Red Bull e 1–2 L de água sem gás. Sem álcool."},
+  {k:"transporte", l:"Transporte", t:"ta"},
+  {k:"hotel", l:"Hospedagem", t:"t", h:"Ex.: quarto individual, mínimo 3 estrelas, perto do evento."},
+  {k:"acompanhante", l:"Viaja com acompanhante / tour manager?", t:"r", o:["Não","Sim, 1 pessoa","Sim, 2 ou mais"]},
+  {k:"divulgacao", l:"Divulgação", t:"ta", h:"Ex.: artes e vídeos entregues antes; o artista reposta quando marcado."},
+  {k:"mimo", l:"Pedido opcional / divertido", t:"t", h:"A referência pede um petisco típico da região e a pimenta mais forte. Dá personalidade!"}
+ ]},
+ { id:"contato", t:"11. Contato para booking", d:"Rodapé da página. Esse é o caminho que o contratante usa para fechar a data.", f:[
+  {k:"booking_nome", l:"Booking — nome ou agência", t:"t", req:1},
+  {k:"booking_email", l:"Booking — e-mail", t:"e", req:1},
+  {k:"booking_whats", l:"Booking — WhatsApp (se for público)", t:"tel"},
+  {k:"booking_regiao", l:"Região de atendimento", t:"r", o:["Mundial","Brasil","América Latina","Europa","Outra (explique em Observações)"]}
+ ]},
+ { id:"arquivos", t:"12. Arquivos", d:"Mande tudo numa pasta só (Google Drive, Dropbox ou WeTransfer) com acesso liberado.", f:[
+  {k:"pasta", l:"Link da pasta com os arquivos", t:"u", req:1},
+  {k:"checklist", l:"O que tem na pasta (marque o que já colocou)", t:"c", req:1, o:["Logo (PNG transparente ou vetor)","Foto principal (horizontal, alta resolução)","Fotos ao vivo (3 a 6)","Logo do selo / projeto","Capas dos lançamentos","Rider técnico antigo (se tiver)","Vídeos curtos de palco"]},
+  {k:"autorizacao", l:"Você tem autorização para usar todas as fotos e logos enviados?", t:"r", o:["Sim","Não sei de algumas (explique em Observações)"], req:1}
+ ]},
+ { id:"visual", t:"13. Gosto visual e observações", d:"O visual a gente desenha depois, mas isso já nos guia.", f:[
+  {k:"cores", l:"Cores que combinam com você / com sua marca", t:"t", h:"Ex.: preto e verde neon; tons terrosos; não sei."},
+  {k:"clima", l:"Clima da página", t:"c", o:["Escuro e misterioso","Claro e limpo","Psicodélico / colorido","Underground / cru","Elegante / minimalista","Futurista"]},
+  {k:"referencias", l:"Links de páginas, capas ou artistas que você acha bonitos", t:"ta"},
+  {k:"nao_quero", l:"O que você NÃO quer ver na página", t:"ta"},
+  {k:"aprovador", l:"Quem aprova a versão final?", t:"t", req:1, h:"Nome e contato. Só uma pessoa aprova: evita refação."},
+  {k:"obs", l:"Observações gerais", t:"ta"}
+ ]}
+];
+
+const KEY = "briefing_presskit_v1";
+const store = { get(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { return {}; } },
+  set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e) {} },
+  del(){ try { localStorage.removeItem(KEY); } catch(e) {} } };
+let data = store.get();
+const form = document.getElementById("form"), nav = document.getElementById("nav");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inputType = {t:"text",u:"url",e:"email",tel:"tel",n:"number",d:"date"};
+
+function fieldHTML(f) {
+  const id = "f_" + f.k, star = f.req ? ' <span class="req">*</span>' : "";
+  const help = f.h ? `<div class="h">${esc(f.h)}</div>` : "";
+  let inner = "";
+  if (inputType[f.t]) inner = `<input id="${id}" type="${inputType[f.t]}" data-k="${f.k}">`;
+  else if (f.t === "ta") inner = `<textarea id="${id}" data-k="${f.k}"></textarea>`;
+  else if (f.t === "r" || f.t === "c") {
+    const typ = f.t === "r" ? "radio" : "checkbox";
+    inner = `<div class="opts">` + f.o.map(o => `<label><input type="${typ}" name="${f.k}" value="${esc(o)}" data-k="${f.k}"> ${esc(o)}</label>`).join("") + `</div>`;
+  } else if (f.t === "rep") {
+    for (let i = 0; i < f.n; i++) {
+      inner += `<div class="rep"><small>${i + 1}</small><div class="row">` +
+        f.cols.map(([c, lab]) => `<input type="text" placeholder="${esc(lab)}" data-k="${f.k}" data-i="${i}" data-c="${c}">`).join("") + `</div></div>`;
+    }
+  }
+  const lab = (f.t === "r" || f.t === "c" || f.t === "rep") ? `<div class="lb">${esc(f.l)}${star}</div>` : `<label for="${id}">${esc(f.l)}${star}</label>`;
+  return `<div class="f">${lab}${help}${inner}</div>`;
+}
+
+form.innerHTML = SECTIONS.map(s =>
+  `<section id="${s.id}"><h2>${esc(s.t)}</h2><p class="d">${esc(s.d)}</p>${s.f.map(fieldHTML).join("")}</section>`
+).join("") + `
+<section id="fim"><h2>Pronto!</h2>
+  <p class="d">Clique em <b>Enviar para a produção</b>. Se faltar algum campo obrigatório, mostramos qual.</p>
+  <div class="final"><button class="p" id="enviar">Enviar para a produção</button><button id="gerar">Outras formas de enviar</button></div>
+  <div id="faltando" class="miss"></div>
+  <div id="recebido" class="tip" hidden></div>
+  <div id="envio" hidden>
+    <div class="tip">Envie o resumo pelo botão abaixo. Se preferir, copie e cole no WhatsApp ou e-mail. O arquivo <b>.json</b> é para a nossa produção (pode anexar junto).</div>
+    <textarea id="out" readonly></textarea>
+    <div class="final">
+      <button id="copiar">Copiar texto</button>
+      <button id="wa">Enviar por WhatsApp</button>
+      <button id="mail">Enviar por e-mail</button>
+      <button id="baixar_txt">Baixar .txt</button>
+      <button id="baixar_json">Baixar .json</button>
+    </div>
+  </div>
+  <p class="d" style="margin-top:24px"><button id="limpar">Apagar minhas respostas e começar de novo</button></p>
+</section>`;
+
+nav.innerHTML = SECTIONS.map(s => `<a href="#${s.id}" data-s="${s.id}">${esc(s.t.replace(/ \(.*\)/, ""))}</a>`).join("") + `<a href="#fim">Enviar</a>`;
+
+// Restaurar e salvar
+function restore() {
+  form.querySelectorAll("[data-k]").forEach(el => {
+    const v = data[el.dataset.k];
+    if (el.dataset.i !== undefined) { el.value = v?.[el.dataset.i]?.[el.dataset.c] ?? ""; }
+    else if (el.type === "radio") el.checked = v === el.value;
+    else if (el.type === "checkbox") el.checked = Array.isArray(v) && v.includes(el.value);
+    else el.value = v ?? "";
+  });
+}
+let t;
+form.addEventListener("input", e => {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  if (el.dataset.i !== undefined) {
+    data[k] = data[k] || []; data[k][el.dataset.i] = data[k][el.dataset.i] || {};
+    data[k][el.dataset.i][el.dataset.c] = el.value;
+  } else if (el.type === "checkbox") {
+    data[k] = [...form.querySelectorAll(`input[name="${k}"]:checked`)].map(x => x.value);
+  } else data[k] = el.value;
+  store.set(data);
+  const s = document.getElementById("saved"); s.classList.add("on"); clearTimeout(t); t = setTimeout(() => s.classList.remove("on"), 900);
+  progress();
+});
+
+const filled = (f) => {
+  const v = data[f.k];
+  if (f.t === "rep") return Array.isArray(v) && v.some(r => r && Object.values(r).some(x => x && x.trim()));
+  if (Array.isArray(v)) return v.length > 0;
+  return v !== undefined && String(v).trim() !== "";
+};
+function progress() {
+  const req = SECTIONS.flatMap(s => s.f.filter(f => f.req));
+  const done = req.filter(filled).length;
+  document.getElementById("prog").style.width = (100 * done / req.length) + "%";
+  SECTIONS.forEach(s => nav.querySelector(`[data-s="${s.id}"]`).classList.toggle("ok", s.f.filter(f => f.req).every(filled)));
+}
+
+function resumo() {
+  const lines = [`BRIEFING PRESS KIT — ${data.nome_artistico || ""}`, `Gerado em ${new Date().toLocaleString("pt-BR")}`, ""];
+  SECTIONS.forEach(s => {
+    lines.push("== " + s.t.toUpperCase() + " ==");
+    s.f.forEach(f => {
+      const v = data[f.k];
+      if (f.t === "rep") {
+        const rows = (v || []).filter(r => r && Object.values(r).some(x => x && x.trim()));
+        lines.push(f.l + ":");
+        if (!rows.length) lines.push("  —");
+        rows.forEach((r, i) => lines.push(`  ${i + 1}. ` + f.cols.map(([c]) => r[c] || "—").join(" | ")));
+      } else {
+        const val = Array.isArray(v) ? v.join(", ") : (v || "—");
+        lines.push(`${f.l}: ${val}`);
+      }
+    });
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+function baixar(nome, conteudo, tipo) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([conteudo], {type: tipo}));
+  a.download = nome; a.click(); URL.revokeObjectURL(a.href);
+}
+const slug = () => (data.nome_artistico || "artista").toLowerCase().normalize("NFD").replace(/[^\w]+/g, "_");
+
+function faltando() {
+  const falt = SECTIONS.flatMap(s => s.f.filter(f => f.req && !filled(f)).map(f => `${s.t} → ${f.l}`));
+  const fEl = document.getElementById("faltando");
+  fEl.innerHTML = falt.length ? "<p><b>Faltam campos obrigatórios:</b></p><ul>" + falt.map(x => `<li>${esc(x)}</li>`).join("") + "</ul><p>Você pode enviar mesmo assim, mas a produção pode atrasar.</p>" : "";
+  return falt;
+}
+function mostrarExtras() {
+  document.getElementById("out").value = resumo();
+  document.getElementById("envio").hidden = false;
+}
+document.getElementById("gerar").onclick = () => { faltando(); mostrarExtras(); };
+
+// Uma coluna por pergunta na planilha: [rótulo, resposta em texto]
+function campos() {
+  return SECTIONS.flatMap(s => s.f.map(f => {
+    const v = data[f.k];
+    if (f.t === "rep") {
+      const rows = (v || []).filter(r => r && Object.values(r).some(x => x && x.trim()));
+      return [f.l, rows.map((r, i) => `${i + 1}. ` + f.cols.map(([c]) => r[c] || "—").join(" | ")).join("\n")];
+    }
+    return [f.l, Array.isArray(v) ? v.join(", ") : (v || "")];
+  }));
+}
+document.getElementById("enviar").onclick = async () => {
+  const btn = document.getElementById("enviar"), ok = document.getElementById("recebido");
+  const falt = faltando();
+  if (falt.length && !confirm(`Faltam ${falt.length} campo(s) obrigatório(s). Enviar mesmo assim?`)) return;
+  if (!URL_PLANILHA) { ok.hidden = false; ok.textContent = "Envio automático ainda não configurado. Use uma das opções abaixo."; mostrarExtras(); return; }
+  btn.disabled = true; btn.textContent = "Enviando…"; ok.hidden = true;
+  try {
+    await fetch(URL_PLANILHA, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ artista: data.nome_artistico || "", resumo: resumo(), campos: campos(), dados: data }) });
+    ok.hidden = false;
+    ok.innerHTML = "<b>Recebido!</b> Seu briefing chegou para a produção. Entraremos em contato pelo WhatsApp ou e-mail que você informou. Se mudar alguma resposta, é só enviar de novo.";
+    btn.textContent = "Enviado ✓";
+  } catch (e) {
+    ok.hidden = false;
+    ok.textContent = "Não conseguimos enviar (sem internet?). Tente de novo ou use uma das opções abaixo.";
+    btn.textContent = "Enviar para a produção";
+    mostrarExtras();
+  }
+  btn.disabled = false;
+};
+document.getElementById("copiar").onclick = async () => { await navigator.clipboard.writeText(resumo()); alert("Texto copiado!"); };
+document.getElementById("wa").onclick = () => {
+  const txt = encodeURIComponent(resumo());
+  window.open(WHATSAPP_PRODUCAO ? `https://wa.me/${WHATSAPP_PRODUCAO}?text=${txt}` : `https://wa.me/?text=${txt}`, "_blank");
+};
+document.getElementById("mail").onclick = () => {
+  const assunto = encodeURIComponent("Briefing Press Kit — " + (data.nome_artistico || ""));
+  location.href = `mailto:${EMAIL_PRODUCAO}?subject=${assunto}&body=${encodeURIComponent(resumo())}`;
+};
+document.getElementById("baixar_txt").onclick = () => baixar(`briefing_${slug()}.txt`, resumo(), "text/plain;charset=utf-8");
+document.getElementById("baixar_json").onclick = () => baixar(`briefing_${slug()}.json`, JSON.stringify(data, null, 2), "application/json");
+document.getElementById("limpar").onclick = () => {
+  if (confirm("Apagar todas as respostas deste navegador?")) { data = {}; store.del(); restore(); progress(); document.getElementById("envio").hidden = true; }
+};
+
+restore(); progress();
+</script>
+</body>
+</html>
